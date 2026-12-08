@@ -461,7 +461,7 @@ networkx==3.2.1
 nh3==0.2.15
 nodeenv==1.8.0
 numpy==1.24.4
-oauthlib==3.2.2
+oauthlib==4.0.0
 objsize==0.7.0
 openai==1.13.3
 openapi-schema-validator==0.6.2
