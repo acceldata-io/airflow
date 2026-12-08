@@ -61,3 +61,5 @@ pandas
 # Environment packing
 virtualenv
 venv-pack
+
+joserfc==1.7.5
