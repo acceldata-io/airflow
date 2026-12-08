@@ -108,3 +108,5 @@ soupsieve==4.0.0
 tornado==6.5.9
 
 urllib3==2.8.0
+
+Werkzeug==2.3.8
