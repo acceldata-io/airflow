@@ -114,6 +114,8 @@ sed -i '/^sqlparse/d' "${LOCAL_CONSTRAINTS}"
 
 # Remove google-re2 constraint to allow fresh build with re2-devel
 sed -i '/^google-re2/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^yarl==/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^aiohttp==/d' "${LOCAL_CONSTRAINTS}"
 
 # Set C99 mode for compiling C extensions (required for gssapi, krb5)
 export CFLAGS="-std=gnu99"
