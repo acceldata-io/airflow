@@ -78,3 +78,5 @@ certifi==2026.10.18
 cryptography==45.0.7
 
 dnspython==2.9.2
+
+eventlet==0.40.3
