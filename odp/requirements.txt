@@ -82,3 +82,5 @@ dnspython==2.9.2
 eventlet==0.40.3
 
 fsspec==2026.6.0
+
+gunicorn==22.0.0
