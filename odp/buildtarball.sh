@@ -111,6 +111,10 @@ sed -i '/^apache-airflow-providers-cncf-kubernetes/d' "${LOCAL_CONSTRAINTS}"
 
 # Remove google-re2 constraint to allow fresh build with re2-devel
 sed -i '/^google-re2/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^python-discovery==/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^packaging==/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^distlib==/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^virtualenv==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^urllib3==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^tornado==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^sqlparse==/d' "${LOCAL_CONSTRAINTS}"
