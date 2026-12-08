@@ -111,6 +111,7 @@ sed -i '/^apache-airflow-providers-cncf-kubernetes/d' "${LOCAL_CONSTRAINTS}"
 
 # Remove google-re2 constraint to allow fresh build with re2-devel
 sed -i '/^google-re2/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^Authlib==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^joserfc==/d' "${LOCAL_CONSTRAINTS}"
 
 # Set C99 mode for compiling C extensions (required for gssapi, krb5)
