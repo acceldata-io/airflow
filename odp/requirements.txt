@@ -98,3 +98,5 @@ protobuf==4.25.8
 pyarrow==17.0.0
 
 pyasn1==0.6.5
+
+PyJWT==2.15.0
