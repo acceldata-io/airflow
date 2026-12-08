@@ -102,3 +102,5 @@ pyasn1==0.6.5
 PyJWT==2.15.0
 
 redshift-connector==2.1.7
+
+soupsieve==4.0.0
