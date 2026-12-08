@@ -76,13 +76,21 @@ google-cloud-aiplatform==1.155.0
 
 certifi==2026.10.18
 
-cryptography==50.0.0
-
 dnspython==2.9.2
 
 fsspec==2026.6.0
 
-litellm==1.83.0
+# providers-google 22.2.1 pulls google-cloud-aiplatform[evaluation]>=1.155,
+# which needs litellm>=1.83.7,<1.86. 1.85.7 is the newest release in that
+# range that does not exact-pin aiohttp, click, and pydantic. It requires
+# importlib-metadata<9, so the Airflow constraint 9.0.0 cannot be kept.
+litellm==1.85.7
+
+importlib-metadata==8.9.0
+
+# cryptography 50.0.0 does not resolve: gcloud-aio-auth 5.4.4, pinned by
+# providers-google 22.2.1, requires cryptography<49. The Apache constraint
+# 48.0.0 stays.
 
 msgpack==1.2.3
 
