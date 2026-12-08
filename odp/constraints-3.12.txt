@@ -303,7 +303,7 @@ flask-appbuilder==5.2.1
 flask-babel==4.0.0
 flower==2.0.1
 frozenlist==1.8.0
-fsspec==2026.4.0
+fsspec==2026.6.0
 future==1.0.0
 gcloud-aio-auth==5.4.4
 gcloud-aio-bigquery==7.1.0
