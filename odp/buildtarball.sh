@@ -114,6 +114,7 @@ sed -i '/^sqlparse/d' "${LOCAL_CONSTRAINTS}"
 
 # Remove google-re2 constraint to allow fresh build with re2-devel
 sed -i '/^google-re2/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^virtualenv==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^urllib3==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^tornado==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^soupsieve==/d' "${LOCAL_CONSTRAINTS}"

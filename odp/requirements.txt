@@ -62,7 +62,7 @@ numpy
 pandas
 
 # Environment packing
-virtualenv
+virtualenv==20.36.1
 venv-pack
 
 aiohttp==3.14.4
