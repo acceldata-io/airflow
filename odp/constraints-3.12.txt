@@ -93,7 +93,7 @@ alibabacloud_tea_xml==0.0.3
 amqp==5.3.1
 annotated-doc==0.0.4
 annotated-types==0.7.0
-anyio==4.13.0
+anyio==4.14.2
 apache-airflow-providers-airbyte==5.4.2
 apache-airflow-providers-alibaba==3.3.8
 apache-airflow-providers-amazon==9.29.0
