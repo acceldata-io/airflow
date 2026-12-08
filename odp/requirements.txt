@@ -43,7 +43,7 @@ apache-airflow-providers-cncf-kubernetes==10.17.1
 # Versions match the upstream 3.2.2 constraints, so no constraint overrides needed.
 apache-airflow-providers-apache-hdfs==4.12.0
 apache-airflow-providers-amazon==9.29.0
-apache-airflow-providers-google==22.0.0
+apache-airflow-providers-google==22.2.1
 apache-airflow-providers-microsoft-azure==13.3.0
 authlib==1.9.1
 
@@ -71,3 +71,5 @@ yarl==1.25.1
 anyio==4.14.2
 
 apache-airflow-providers-ftp==3.15.1
+
+google-cloud-aiplatform==1.155.0
