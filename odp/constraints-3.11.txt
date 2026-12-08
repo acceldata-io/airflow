@@ -272,7 +272,7 @@ deltalake==0.16.0
 dill==0.3.1.1
 distlib==0.3.8
 distro==1.9.0
-dnspython==2.6.1
+dnspython==2.9.2
 docker==7.0.0
 docopt==0.6.2
 docutils==0.20.1
