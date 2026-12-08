@@ -85,3 +85,5 @@ fsspec==2026.6.0
 litellm==1.83.0
 
 msgpack==1.2.3
+
+oauthlib==4.0.1
