@@ -81,3 +81,5 @@ cryptography==50.0.0
 dnspython==2.9.2
 
 fsspec==2026.6.0
+
+litellm==1.83.0
