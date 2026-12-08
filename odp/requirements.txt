@@ -21,7 +21,7 @@ asyncpg==0.31.0
 # Pin versions to match the production Python environment
 aiofiles==24.1.0
 cachetools==7.1.4
-distlib==0.3.9
+distlib==0.4.3
 filelock==3.29.0
 google-auth==2.53.0
 kubernetes==35.0.0
@@ -59,7 +59,7 @@ numpy
 pandas
 
 # Environment packing
-virtualenv
+virtualenv==21.14.9
 venv-pack
 
 joserfc==1.7.5
@@ -103,3 +103,7 @@ sqlparse==0.6.0
 tornado==6.5.9
 
 urllib3==2.8.0
+
+packaging==26.3
+
+python-discovery==1.6.1
