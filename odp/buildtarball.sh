@@ -114,6 +114,7 @@ sed -i '/^sqlparse/d' "${LOCAL_CONSTRAINTS}"
 
 # Remove google-re2 constraint to allow fresh build with re2-devel
 sed -i '/^google-re2/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^certifi==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^azure-core==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^Authlib==/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^anyio==/d' "${LOCAL_CONSTRAINTS}"

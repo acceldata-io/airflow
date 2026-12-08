@@ -72,3 +72,5 @@ yarl==1.25.1
 anyio==4.14.2
 
 azure-core==1.38.0
+
+certifi==2026.10.18
