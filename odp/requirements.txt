@@ -83,3 +83,5 @@ dnspython==2.9.2
 fsspec==2026.6.0
 
 litellm==1.83.0
+
+msgpack==1.2.3
