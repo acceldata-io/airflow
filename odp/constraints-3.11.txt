@@ -295,7 +295,7 @@ fastjsonschema==2.19.1
 filelock==3.20.3
 flower==2.0.1
 frozenlist==1.4.1
-fsspec==2024.2.0
+fsspec==2026.6.0
 future==1.0.0
 gcloud-aio-auth==4.2.3
 gcloud-aio-bigquery==7.1.0
