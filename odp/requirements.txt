@@ -77,3 +77,5 @@ google-cloud-aiplatform==1.155.0
 certifi==2026.10.18
 
 cryptography==50.0.0
+
+dnspython==2.9.2
