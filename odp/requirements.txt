@@ -106,3 +106,5 @@ redshift-connector==2.1.7
 soupsieve==4.0.0
 
 tornado==6.5.9
+
+urllib3==2.8.0
