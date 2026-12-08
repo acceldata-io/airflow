@@ -127,6 +127,8 @@ sed -i '/^requests-oauthlib/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^websocket-client/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^apache-airflow-providers-cncf-kubernetes/d' "${LOCAL_CONSTRAINTS}"
 sed -i '/^google-re2/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^yarl==/d' "${LOCAL_CONSTRAINTS}"
+sed -i '/^aiohttp==/d' "${LOCAL_CONSTRAINTS}"
 
 export CFLAGS="-std=gnu99"
 export CXXFLAGS="-std=gnu99"
