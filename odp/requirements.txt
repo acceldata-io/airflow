@@ -80,11 +80,11 @@ dnspython==2.9.2
 
 fsspec==2026.6.0
 
-# providers-google 22.2.1 pulls google-cloud-aiplatform[evaluation]>=1.155,
-# which needs litellm>=1.83.7,<1.86. 1.85.7 is the newest release in that
-# range that does not exact-pin aiohttp, click, and pydantic. It requires
+# providers-google 22.2.1 pulls google-cloud-aiplatform[evaluation]>=1.155.
+# The 1.x line capped litellm at <1.86; google-cloud-aiplatform 2.6.0 (pinned
+# above) allows litellm>=1.83.7,<1.97. litellm 1.95.0 requires
 # importlib-metadata<9, so the Airflow constraint 9.0.0 cannot be kept.
-litellm==1.85.7
+litellm==1.95.0
 
 importlib-metadata==8.9.0
 
