@@ -121,8 +121,10 @@ python -m venv airflow
 echo "Activating virtual environment..."
 source airflow/bin/activate
 
-echo "Upgrading pip..."
-pip install --upgrade pip
+echo "Upgrading pip and installing build backend..."
+# setuptools/wheel are installed up front so the Ranger auth manager below
+# can build with --no-build-isolation, i.e. without reaching the index.
+pip install --upgrade pip setuptools wheel
 
 echo "Installing requirements with modified constraints..."
 pip install -r "${REQUIREMENTS_FILE}" --constraint "${LOCAL_CONSTRAINTS}"
@@ -140,7 +142,7 @@ if [ ! -f "${RANGER_AUTHZ_DIR}/pyproject.toml" ]; then
     echo "ERROR: Ranger auth manager sources not found at ${RANGER_AUTHZ_DIR}"
     exit 1
 fi
-pip install --no-deps "${RANGER_AUTHZ_DIR}"
+pip install --no-deps --no-build-isolation "${RANGER_AUTHZ_DIR}"
 
 RANGER_AUTHZ_VERSION=$(pip show odp-airflow-ranger-auth-manager 2>/dev/null | awk '/^Version:/{print $2}')
 if [ -z "${RANGER_AUTHZ_VERSION}" ]; then

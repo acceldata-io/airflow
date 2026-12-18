@@ -62,10 +62,13 @@ def context_from_asgi_scope(
     scope: dict[str, Any],
     trusted_proxies: Iterable[str] | None = None,
 ) -> RequestContext:
-    headers = {
-        key.decode("latin-1").lower(): value.decode("latin-1")
-        for key, value in scope.get("headers", [])
-    }
+    # Repeated header names are joined with "," rather than overwritten, so a
+    # proxy chain that emits one X-Forwarded-For per hop still parses as a list.
+    headers: dict[str, str] = {}
+    for raw_key, raw_value in scope.get("headers", []):
+        key = raw_key.decode("latin-1").lower()
+        value = raw_value.decode("latin-1")
+        headers[key] = f"{headers[key]},{value}" if key in headers else value
     client = scope.get("client")
     peer = client[0] if client else ""
     client_ip = _client_ip(peer, headers.get("x-forwarded-for"), trusted_proxies)
@@ -135,9 +138,13 @@ def _client_ip(
 ) -> str:
     trusted = tuple(trusted_proxies) if trusted_proxies is not None else _load_trusted_proxies()
     if forwarded and _peer_is_trusted(peer, trusted):
-        hop = forwarded.split(",")[0].strip()
-        if hop:
-            return hop
+        # Walk right to left and take the first hop that is not itself a
+        # trusted proxy. The leftmost entry is client-supplied whenever an
+        # edge proxy appends to an existing header instead of replacing it.
+        for hop in reversed(forwarded.split(",")):
+            hop = hop.strip()
+            if hop and not _peer_is_trusted(hop, trusted):
+                return hop
     return peer or "0.0.0.0"
 
 

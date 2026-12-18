@@ -139,8 +139,9 @@ $PY -m venv "${VENV_DIR}"
 echo "Activating virtual environment..."
 source "${VENV_DIR}/bin/activate"
 
-echo "Upgrading pip..."
-pip install --upgrade pip
+echo "Upgrading pip and installing build backend..."
+# See buildtarball.sh: needed for the --no-build-isolation install below.
+pip install --upgrade pip setuptools wheel
 
 echo "Installing requirements (stock Airflow from PyPI)..."
 pip install -r "${REQUIREMENTS_FILE}" --constraint "${LOCAL_CONSTRAINTS}"
@@ -149,13 +150,13 @@ echo "Reinstalling google-re2 with system re2 library..."
 pip uninstall -y google-re2 || true
 pip install google-re2 --force-reinstall --no-cache-dir
 
-# Ranger authorization manager. --no-deps: see buildtarball.sh.
+# Ranger authorization manager. --no-deps and --no-build-isolation: see buildtarball.sh.
 echo "Installing the Ranger authorization manager..."
 if [ ! -f "${RANGER_AUTHZ_DIR}/pyproject.toml" ]; then
     echo "ERROR: Ranger auth manager sources not found at ${RANGER_AUTHZ_DIR}"
     exit 1
 fi
-pip install --no-deps "${RANGER_AUTHZ_DIR}"
+pip install --no-deps --no-build-isolation "${RANGER_AUTHZ_DIR}"
 
 RANGER_AUTHZ_VERSION=$(pip show odp-airflow-ranger-auth-manager 2>/dev/null | awk '/^Version:/{print $2}')
 if [ -z "${RANGER_AUTHZ_VERSION}" ]; then

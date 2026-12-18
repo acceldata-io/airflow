@@ -125,3 +125,41 @@ def test_middleware_still_honours_trusted_proxies_after_caching():
 
 async def _noop_app(scope, receive, send):
     return None
+
+
+def test_appended_forwarded_header_cannot_be_spoofed():
+    """An edge proxy that appends to a client-supplied X-Forwarded-For leaves
+    the spoofed value leftmost. The rightmost untrusted hop is the real client."""
+    scope = {
+        "type": "http",
+        "path": "/api/v2/dags",
+        "client": ("10.0.0.1", 443),
+        "headers": [(b"x-forwarded-for", b"1.2.3.4, 203.0.113.9, 10.0.0.1")],
+    }
+    ctx = context_from_asgi_scope(scope, trusted_proxies=("10.0.0.1",))
+    assert ctx.client_ip == "203.0.113.9"
+
+
+def test_all_hops_trusted_falls_back_to_peer():
+    scope = {
+        "type": "http",
+        "path": "/api/v2/dags",
+        "client": ("10.0.0.1", 443),
+        "headers": [(b"x-forwarded-for", b"10.0.0.2, 10.0.0.1")],
+    }
+    ctx = context_from_asgi_scope(scope, trusted_proxies=("10.0.0.0/24",))
+    assert ctx.client_ip == "10.0.0.1"
+
+
+def test_repeated_forwarded_headers_are_joined_not_collapsed():
+    scope = {
+        "type": "http",
+        "path": "/api/v2/dags",
+        "client": ("10.0.0.1", 443),
+        "headers": [
+            (b"x-forwarded-for", b"203.0.113.9"),
+            (b"x-forwarded-for", b"10.0.0.1"),
+        ],
+    }
+    ctx = context_from_asgi_scope(scope, trusted_proxies=("10.0.0.1",))
+    assert ctx.client_ip == "203.0.113.9"
