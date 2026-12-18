@@ -25,6 +25,7 @@ PATCH_FILES_LIST="${SCRIPT_DIR}/patch_files.txt"
 LOCAL_CONSTRAINTS="${SCRIPT_DIR}/constraints-local.txt"
 TARBALL_NAME="airflow_environment_${ODP_AIRFLOW_VERSION_UNDERSCORE}.tar.gz"
 VENV_DIR="${SCRIPT_DIR}/airflow"
+RANGER_AUTHZ_DIR="${SCRIPT_DIR}/../odp-airflow-ranger-auth-manager"
 
 echo "============================================"
 echo "Airflow Tarball Builder (PATCHED)"
@@ -138,8 +139,9 @@ $PY -m venv "${VENV_DIR}"
 echo "Activating virtual environment..."
 source "${VENV_DIR}/bin/activate"
 
-echo "Upgrading pip..."
-pip install --upgrade pip
+echo "Upgrading pip and installing build backend..."
+# See buildtarball.sh: needed for the --no-build-isolation install below.
+pip install --upgrade pip setuptools wheel
 
 echo "Installing requirements (stock Airflow from PyPI)..."
 pip install -r "${REQUIREMENTS_FILE}" --constraint "${LOCAL_CONSTRAINTS}"
@@ -147,6 +149,21 @@ pip install -r "${REQUIREMENTS_FILE}" --constraint "${LOCAL_CONSTRAINTS}"
 echo "Reinstalling google-re2 with system re2 library..."
 pip uninstall -y google-re2 || true
 pip install google-re2 --force-reinstall --no-cache-dir
+
+# Ranger authorization manager. --no-deps and --no-build-isolation: see buildtarball.sh.
+echo "Installing the Ranger authorization manager..."
+if [ ! -f "${RANGER_AUTHZ_DIR}/pyproject.toml" ]; then
+    echo "ERROR: Ranger auth manager sources not found at ${RANGER_AUTHZ_DIR}"
+    exit 1
+fi
+pip install --no-deps --no-build-isolation "${RANGER_AUTHZ_DIR}"
+
+RANGER_AUTHZ_VERSION=$(pip show odp-airflow-ranger-auth-manager 2>/dev/null | awk '/^Version:/{print $2}')
+if [ -z "${RANGER_AUTHZ_VERSION}" ]; then
+    echo "ERROR: Ranger auth manager did not install"
+    exit 1
+fi
+echo "Ranger authorization manager ${RANGER_AUTHZ_VERSION} installed"
 
 # --- Step 4: Overlay patched files ---
 echo ""
@@ -198,6 +215,7 @@ AIRFLOW_VERSION=${AIRFLOW_VERSION}
 ODP_VERSION=${ODP_VERSION}
 ODP_AIRFLOW_VERSION=${ODP_AIRFLOW_VERSION}
 BUILD_TYPE=patched
+RANGER_AUTHZ_VERSION=${RANGER_AUTHZ_VERSION}
 BUILD_DATE=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
 BUILD_OS=${BUILD_OS}
 PYTHON_VERSION=${PYTHON_FULL_VERSION}

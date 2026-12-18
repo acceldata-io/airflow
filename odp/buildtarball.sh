@@ -28,6 +28,9 @@ REQUIREMENTS_FILE="${SCRIPT_DIR}/requirements.txt"
 LOCAL_CONSTRAINTS="${SCRIPT_DIR}/constraints-local.txt"
 TARBALL_NAME="airflow_environment_${ODP_AIRFLOW_VERSION_UNDERSCORE}.tar.gz"
 
+# Ranger authorization manager, built from source in this repo.
+RANGER_AUTHZ_DIR="${SCRIPT_DIR}/../odp-airflow-ranger-auth-manager"
+
 echo "============================================"
 echo "Airflow Tarball Builder"
 echo "Airflow Version: ${AIRFLOW_VERSION}"
@@ -118,8 +121,10 @@ python -m venv airflow
 echo "Activating virtual environment..."
 source airflow/bin/activate
 
-echo "Upgrading pip..."
-pip install --upgrade pip
+echo "Upgrading pip and installing build backend..."
+# setuptools/wheel are installed up front so the Ranger auth manager below
+# can build with --no-build-isolation, i.e. without reaching the index.
+pip install --upgrade pip setuptools wheel
 
 echo "Installing requirements with modified constraints..."
 pip install -r "${REQUIREMENTS_FILE}" --constraint "${LOCAL_CONSTRAINTS}"
@@ -128,6 +133,23 @@ pip install -r "${REQUIREMENTS_FILE}" --constraint "${LOCAL_CONSTRAINTS}"
 echo "Reinstalling google-re2 with system re2 library..."
 pip uninstall -y google-re2 || true
 pip install google-re2 --force-reinstall --no-cache-dir
+
+# Ranger authorization manager. Ships in every environment; inert until
+# [core] auth_manager names it. --no-deps is required -- the package
+# declares apache-airflow, which pip would re-resolve inside the pinned env.
+echo "Installing the Ranger authorization manager..."
+if [ ! -f "${RANGER_AUTHZ_DIR}/pyproject.toml" ]; then
+    echo "ERROR: Ranger auth manager sources not found at ${RANGER_AUTHZ_DIR}"
+    exit 1
+fi
+pip install --no-deps --no-build-isolation "${RANGER_AUTHZ_DIR}"
+
+RANGER_AUTHZ_VERSION=$(pip show odp-airflow-ranger-auth-manager 2>/dev/null | awk '/^Version:/{print $2}')
+if [ -z "${RANGER_AUTHZ_VERSION}" ]; then
+    echo "ERROR: Ranger auth manager did not install"
+    exit 1
+fi
+echo "Ranger authorization manager ${RANGER_AUTHZ_VERSION} installed"
 
 # Generate BUILD_INFO manifest inside venv (so it's included in tarball)
 BUILD_INFO_FILE="airflow/BUILD_INFO"
@@ -151,6 +173,7 @@ ODP_AIRFLOW_VERSION=${ODP_AIRFLOW_VERSION}
 BUILD_DATE=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
 BUILD_OS=${BUILD_OS}
 PYTHON_VERSION=${PYTHON_FULL_VERSION}
+RANGER_AUTHZ_VERSION=${RANGER_AUTHZ_VERSION}
 EOF
 
 echo "BUILD_INFO contents:"
