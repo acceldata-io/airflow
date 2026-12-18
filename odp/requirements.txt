@@ -59,7 +59,7 @@ numpy
 pandas
 
 # Environment packing
-virtualenv==21.14.9
+virtualenv==21.14.13
 venv-pack
 
 joserfc==1.7.5
